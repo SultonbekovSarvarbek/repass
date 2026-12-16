@@ -332,28 +332,61 @@ footer p { max-width: 46em; }
 }
 
 /* Новый год: класс ny ставит скрипт внизу до конца 1 января 2027 (Ташкент), потом сам ничего не добавляет */
-.ny header { position: relative; padding-top: 40px; }
+.ny header { position: relative; padding-top: 50px; }
 .ny-lights {
-  position: absolute; inset: 0 0 auto; height: 34px; overflow: hidden; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M0 2 Q40 22 80 2' fill='none' stroke='%23000D1F' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 80px 34px repeat-x;
+  position: absolute; inset: 0 0 auto; height: 48px; overflow: hidden; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 3 Q48 32 96 3' fill='none' stroke='%23233A22' stroke-opacity='.6' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 96px 48px repeat-x;
 }
 .ny-lights i {
-  position: absolute; top: 12px; width: 10px; height: 15px; margin-left: -5px;
-  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c);
-  box-shadow: 0 0 10px 2px var(--c); animation: ny-blink 2.4s ease-in-out infinite;
+  position: absolute; top: 19px; width: 13px; height: 19px; margin-left: -6.5px;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .9) 0 2px, transparent 4px), var(--c);
+  box-shadow: 0 0 16px 4px var(--g), 0 0 3px var(--c);
+  transform-origin: 50% -6px;
+  animation: ny-blink 2.4s ease-in-out infinite, ny-sway 3.2s ease-in-out infinite alternate;
 }
-.ny-lights i::before { content: ""; position: absolute; left: 2px; top: -4px; width: 6px; height: 5px; border-radius: 2px; background: #3A3A34; }
-@keyframes ny-blink { 50% { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } }
+.ny-lights i::before { content: ""; position: absolute; left: 3.5px; top: -6px; width: 6px; height: 7px; border-radius: 2px; background: #2F3A2C; }
+@keyframes ny-blink { 50% { filter: brightness(.55) saturate(.6); box-shadow: 0 0 3px 0 var(--g); } }
+@keyframes ny-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+.ny-baubles { position: absolute; inset: 0 0 auto; pointer-events: none; z-index: 3; }
+.ny-b { position: absolute; top: 8px; transform-origin: 50% 0; animation: ny-swing var(--t) ease-in-out infinite alternate; }
+.ny-b::before { content: ""; display: block; width: 1.5px; height: var(--len); margin: 0 auto 6px; background: rgba(0, 13, 31, .4); }
+.ny-b b {
+  display: block; position: relative; width: var(--s); height: var(--s); border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 5%, rgba(255, 255, 255, .35) 13%, transparent 32%),
+    linear-gradient(transparent 46%, rgba(255, 255, 255, .55) 46% 53%, transparent 53%),
+    radial-gradient(circle at 70% 82%, rgba(0, 0, 0, .3), transparent 62%),
+    var(--c);
+  box-shadow: 0 14px 28px -8px var(--g);
+}
+.ny-b b::before { content: ""; position: absolute; left: 50%; top: -8px; width: 32%; height: 10px; translate: -50% 0; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #A47C22, #F6DB86, #A47C22); }
+.ny-b.star b { background: none; box-shadow: none; filter: drop-shadow(0 8px 14px rgba(255, 197, 49, .55)); }
+.ny-b.star b::before { content: none; }
+.ny-b.star svg { display: block; width: 100%; height: 100%; animation: ny-shine 3s ease-in-out infinite; }
+@keyframes ny-swing { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
+@keyframes ny-shine { 50% { filter: brightness(1.25); scale: 1.06; } }
+@media (max-width: 1360px) { .ny-baubles { display: none; } }
+
+.ny-cap { position: absolute; left: 0; right: 0; top: -1px; height: 22px; pointer-events: none; z-index: 1; border-radius: 22px 22px 0 0; overflow: hidden; }
+.ny-cap svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0, 13, 31, .18)); }
+.ny-hat { position: absolute; width: 30%; left: -8%; top: -9%; rotate: -22deg; z-index: 3; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0, 13, 31, .28)); }
+
 .ny-hi {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 16px 8px 12px;
-  border-radius: 999px; background: var(--ink); color: var(--paper);
-  font: 500 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 10px 20px 10px 12px;
+  border-radius: 999px; color: #fff;
+  background: linear-gradient(100deg, #0E3B1E, #13582B 55%, #0E3B1E);
+  box-shadow: inset 0 0 0 1.5px rgba(246, 219, 134, .55), 0 10px 24px -10px rgba(14, 59, 30, .7);
+  font: 600 14px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase;
 }
-.ny-hi b { color: var(--accent); font-weight: 500; }
-.ny-hi span { font-size: 18px; }
+.ny-hi i { font-style: normal; font-size: 22px; line-height: 1; display: inline-block; animation: ny-pop 2.6s ease-in-out infinite; }
 .ny-hi em { font-style: normal; }
+.ny-hi b { color: #F6DB86; }
+@keyframes ny-pop { 0%, 70%, 100% { rotate: 0deg; scale: 1; } 80% { rotate: -12deg; scale: 1.15; } 90% { rotate: 10deg; } }
+
 .ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
-@media (prefers-reduced-motion: reduce) { .ny-lights i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ny-lights i, .ny-b, .ny-b.star svg, .ny-hi i { animation: none; } }
 </style>
 </head>
 <body>
@@ -771,61 +804,106 @@ footer p { max-width: 46em; }
 })();
 </script>
 <script>
-// Новый год: огоньки, поздравление и снег до конца 1 января 2027 по Ташкенту; потом этот скрипт ничего не делает, удалить можно когда угодно.
+// Новый год: гирлянда, шарики, снег на талонах, шапка, поздравление и снегопад до конца 1 января 2027 по Ташкенту;
+// потом этот скрипт ничего не делает, удалить можно когда угодно.
 (function () {
   if (Date.now() >= Date.parse('2027-01-02T00:00:00+05:00')) return;
-  var root = document.documentElement, header = document.querySelector('header');
-  root.classList.add('ny');
+  var MAX_FLAKES = 110, PER_PX = 13;
+  var header = document.querySelector('header');
+  document.documentElement.classList.add('ny');
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
 
-  var lights = document.createElement('div'), colors = ['#4EE40C', '#004BF0', '#FF4D4D', '#FFC531'];
-  lights.className = 'ny-lights'; lights.setAttribute('aria-hidden', 'true');
+  // гирлянда
+  var lights = el('div', 'ny-lights'), bulbs = [['#4EE40C', 'rgba(78,228,12,.55)'], ['#2F6BFF', 'rgba(47,107,255,.55)'], ['#FF4D4D', 'rgba(255,77,77,.55)'], ['#FFC531', 'rgba(255,197,49,.6)']];
+  lights.setAttribute('aria-hidden', 'true');
   function hang() {
     lights.replaceChildren();
-    for (var n = Math.ceil(header.offsetWidth / 80), k = 0; k < n; k++) {
-      var b = document.createElement('i');
-      b.style.left = (k * 80 + 40) + 'px';
-      b.style.setProperty('--c', colors[k % colors.length]);
-      b.style.animationDelay = (-(k * 0.6) % 2.4) + 's';
+    for (var n = Math.ceil(header.offsetWidth / 96) * 2, k = 0; k < n; k++) {
+      var b = el('i'), c = bulbs[k % bulbs.length];
+      b.style.left = (k * 48 + 24) + 'px';
+      b.style.top = (k % 2 ? 6 : 19) + 'px';
+      b.style.setProperty('--c', c[0]); b.style.setProperty('--g', c[1]);
+      b.style.animationDelay = (-(k * .55) % 2.4) + 's, ' + (-(k * .8) % 3.2) + 's';
       lights.append(b);
     }
   }
-  header.prepend(lights); hang();
-  addEventListener('resize', hang);
+  header.prepend(lights); hang(); addEventListener('resize', hang);
 
-  var hi = document.createElement('p'), label = document.querySelector('.hero .label');
-  hi.className = 'ny-hi';
-  hi.innerHTML = '<span aria-hidden="true">🎄</span><em>' +
-    (Date.now() >= Date.parse('2027-01-01T00:00:00+05:00') ? 'С Новым <b>2027</b> годом!' : 'С наступающим <b>2027</b>!') + '</em>';
+  // шарики по краям широкого экрана
+  var STAR = '<svg viewBox="0 0 100 100"><defs><linearGradient id="nys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#E0A21B"/></linearGradient></defs><path d="M50 4l13.5 29.5 32 3.5-24 21.5 7 31.5L50 74 21.5 90l7-31.5-24-21.5 32-3.5z" fill="url(#nys)" stroke="#B07A12" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var baubles = el('div', 'ny-baubles');
+  baubles.setAttribute('aria-hidden', 'true');
+  [['3%', 70, 46, '#FF4D4D', 'rgba(255,77,77,.6)', 4.2, 5],
+   ['7.5%', 140, 34, '#2F6BFF', 'rgba(47,107,255,.6)', 3.6, 6],
+   ['11%', 40, 40, 'star', '', 5, 4],
+   ['89%', 60, 38, '#4EE40C', 'rgba(78,228,12,.6)', 3.8, 6],
+   ['92.5%', 150, 48, '#FFC531', 'rgba(255,197,49,.65)', 4.6, 5],
+   ['96.5%', 90, 34, '#FF4D4D', 'rgba(255,77,77,.6)', 3.4, 7]].forEach(function (d) {
+    var b = el('span', 'ny-b' + (d[3] === 'star' ? ' star' : ''));
+    b.style.left = d[0]; b.style.setProperty('--len', d[1] + 'px'); b.style.setProperty('--s', d[2] + 'px');
+    b.style.setProperty('--c', d[3]); b.style.setProperty('--g', d[4]); b.style.setProperty('--t', d[5] + 's'); b.style.setProperty('--a', d[6] + 'deg');
+    b.append(el('b', null, d[3] === 'star' ? STAR : ''));
+    baubles.append(b);
+  });
+  header.append(baubles);
+
+  // снег на талонах и шапка Деда Мороза
+  var CAP = '<svg viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M0 0H200V8Q196 15 189 9Q183 21 175 10Q167 14 159 9Q150 22 140 10Q131 15 121 9Q113 18 104 10Q95 14 86 9Q76 21 66 10Q58 15 50 9Q42 19 33 10Q24 14 16 9Q8 19 0 9Z" fill="#fff"/></svg>';
+  [].forEach.call(document.querySelectorAll('.ticket'), function (t) { t.prepend(el('div', 'ny-cap', CAP)); });
+  var tickets = document.querySelector('.tickets');
+  if (tickets) tickets.append(el('div', 'ny-hat', '<svg viewBox="0 0 124 104"><defs><linearGradient id="nyh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5B4F"/><stop offset="1" stop-color="#B81B1B"/></linearGradient></defs><path d="M14 84C22 50 44 18 78 12C99 9 113 21 111 46C105 37 95 35 89 43C87 58 92 72 100 84Z" fill="url(#nyh)"/><path d="M40 40C52 28 66 22 80 21" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="6" y="76" width="102" height="25" rx="12.5" fill="#fff"/><circle cx="111" cy="47" r="12.5" fill="#fff"/></svg>'));
+
+  // поздравление над заголовком
+  var label = document.querySelector('.hero .label');
+  var hi = el('p', 'ny-hi', '<i aria-hidden="true">🎄</i><em>' +
+    (Date.now() >= Date.parse('2027-01-01T00:00:00+05:00') ? 'С Новым <b>2027</b> годом!' : 'С наступающим <b>2027</b>!') + '</em>');
   label.parentNode.insertBefore(hi, label);
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cv = document.createElement('canvas'), cx = cv.getContext('2d'), flakes = [], w, h, dpr;
+  // снег: точки и шестилучевые снежинки, белые с лёгкой тенью — видно и на светлом, и на тёмном фоне
+  function sprite(draw) {
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = c.height = 64;
+    x.shadowColor = 'rgba(0, 13, 31, .35)'; x.shadowBlur = 5; x.fillStyle = x.strokeStyle = '#fff';
+    draw(x); return c;
+  }
+  var dot = sprite(function (x) { x.beginPath(); x.arc(32, 32, 18, 0, Math.PI * 2); x.fill(); });
+  var star = sprite(function (x) {
+    x.lineWidth = 3.2; x.lineCap = 'round'; x.translate(32, 32);
+    for (var k = 0; k < 6; k++) {
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -26);
+      x.moveTo(0, -15); x.lineTo(-8, -22); x.moveTo(0, -15); x.lineTo(8, -22);
+      x.moveTo(0, -7); x.lineTo(-5, -11); x.moveTo(0, -7); x.lineTo(5, -11);
+      x.stroke(); x.rotate(Math.PI / 3);
+    }
+  });
+  var cv = document.createElement('canvas'), cx = cv.getContext('2d'), flakes = [], w, h;
   cv.className = 'ny-snow'; cv.setAttribute('aria-hidden', 'true');
   document.body.append(cv);
-  // снежинка: белая с лёгкой тенью, чтобы её было видно и на светлом, и на тёмном фоне
-  var sprite = document.createElement('canvas'), sc = sprite.getContext('2d');
-  sprite.width = sprite.height = 32;
-  sc.shadowColor = 'rgba(0, 13, 31, .35)'; sc.shadowBlur = 4;
-  sc.fillStyle = '#fff'; sc.beginPath(); sc.arc(16, 16, 9, 0, Math.PI * 2); sc.fill();
+  function flake(anywhere) {
+    var big = Math.random() < .3, r = big ? 5 + Math.random() * 7 : 1.4 + Math.random() * 2.8;
+    return { x: Math.random() * w, y: anywhere ? Math.random() * h : -16, r: r, big: big,
+             v: big ? .35 + Math.random() * .5 : .3 + r * .17, a: Math.random() * 6.28, s: .004 + Math.random() * .01,
+             rot: Math.random() * 6.28, spin: (Math.random() - .5) * .02, o: big ? .75 + Math.random() * .25 : .5 + Math.random() * .5 };
+  }
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+    var dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = Math.round(Math.min(90, w / 16));
+    var want = Math.round(Math.min(MAX_FLAKES, w / PER_PX));
     while (flakes.length < want) flakes.push(flake(true));
     flakes.length = want;
-  }
-  function flake(anywhere) {
-    var r = 1.5 + Math.random() * 3;
-    return { x: Math.random() * w, y: anywhere ? Math.random() * h : -10, r: r, v: .3 + r * .18, a: Math.random() * 6.28, s: .005 + Math.random() * .01, o: .5 + Math.random() * .5 };
   }
   function tick() {
     cx.clearRect(0, 0, w, h);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.v; f.a += f.s; f.x += Math.sin(f.a) * .4;
-      if (f.y > h + 10) flakes[i] = f = flake(false);
+      f.y += f.v; f.a += f.s; f.x += Math.sin(f.a) * .45; f.rot += f.spin;
+      if (f.y > h + 16) flakes[i] = f = flake(false);
       cx.globalAlpha = f.o;
-      cx.drawImage(sprite, f.x - f.r * 1.8, f.y - f.r * 1.8, f.r * 3.6, f.r * 3.6);
+      if (f.big) {
+        cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot);
+        cx.drawImage(star, -f.r * 1.25, -f.r * 1.25, f.r * 2.5, f.r * 2.5); cx.restore();
+      } else cx.drawImage(dot, f.x - f.r * 1.8, f.y - f.r * 1.8, f.r * 3.6, f.r * 3.6);
     }
     requestAnimationFrame(tick);
   }
