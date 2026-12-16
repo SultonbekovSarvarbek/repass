@@ -78,7 +78,7 @@ a { color: inherit; }
 .btn-accent { background: var(--accent); color: var(--ink); }
 .btn-accent:hover { background: var(--paper); transform: translateY(-2px); }
 .btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
-/* Вторая кнопка — сайт (app.repass.uz, вход через Telegram): контур чернилами */
+/* Вторая кнопка — к списку абонементов на этой странице: контур чернилами */
 .btn-line { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
@@ -229,14 +229,83 @@ footer { padding: 28px 0 40px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: var(--ink-2); }
 footer p { max-width: 46em; }
 
+/* Абонементы сейчас и Питание: данные с app.repass.uz/public/…, только смотреть — каждый клик открывает бота */
+.s-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(28px, 4vw, 44px); }
+.s-top .s-head { margin-bottom: 0; }
+.s-head .sub { color: var(--ink-2); font-size: 17px; max-width: 36em; }
+.fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fchips button {
+  appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--paper-2); color: var(--ink); font: 600 15px var(--body);
+  transition: background-color .18s ease, color .18s ease;
+}
+.fchips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.fchips .n { opacity: .55; margin-left: 6px; font-weight: 500; }
+
+.offers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.offer {
+  display: flex; flex-direction: column; height: 100%; padding: 22px 22px 20px; border-radius: 22px;
+  background: var(--paper-2); color: inherit; text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.offer:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px var(--ink); }
+.offer.vip { box-shadow: inset 0 0 0 2px var(--accent); }
+.offer.sold { opacity: .55; }
+.o-top { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.o-top img { width: 28px; height: 28px; flex: none; border-radius: 50%; object-fit: cover; background: var(--ink); }
+.o-top img.fit { background: #3447F6; object-fit: contain; padding: 0 2px; }
+.o-id { margin-left: auto; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--ink-2); }
+.offer h3 { font-weight: 700; font-size: clamp(22px, 2.2vw, 26px); margin-top: 18px; }
+.o-sub { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
+.o-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.o-tags span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--paper); }
+.o-tags .hot { background: var(--accent); }
+.o-tags .vip { background: var(--ink); color: var(--accent); }
+.o-cut { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
+.offer > :nth-last-child(2) { margin-bottom: 20px; }  /* the price never sticks to the words above it */
+.o-cut { border-top: 2px dashed var(--line); }
+.o-price { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
+.o-price small { font: 500 14px var(--body); letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
+.o-inst { display: block; font: 500 13px var(--body); letter-spacing: 0; color: var(--ink-2); margin-top: 2px; }
+.o-go { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.more { display: flex; justify-content: center; margin-top: 28px; }
+.market-empty { display: grid; gap: 18px; justify-items: start; padding: 32px; border-radius: 22px; background: var(--paper-2); color: var(--ink-2); }
+.skel { min-height: 236px; border-radius: 22px; background: var(--paper-2); animation: skel 1.2s ease-in-out infinite alternate; }
+@keyframes skel { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } .offer, .meal { transition: none; } }
+
+.meals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.meal {
+  display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden;
+  background: var(--paper-2); color: inherit; text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.meal:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px var(--ink); }
+.meal .ph { position: relative; background: var(--paper); }
+.meal .ph img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.meal .kcal { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.meal .kcal b { display: block; font: 800 24px/1 var(--display); letter-spacing: -.03em; }
+.meal .kcal span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.meal .m-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 18px 20px 20px; }
+.meal h3 { font-weight: 700; font-size: 22px; }
+.meal .m-desc { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.meal .m-price { margin-top: auto; padding-top: 14px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+.meal .m-price small { font: 500 14px var(--body); letter-spacing: 0; color: var(--ink-2); }
+.meal .m-tot { color: var(--ink-2); font-size: 14px; }
+.meal .o-go { margin-top: 10px; }
+.meals-note { margin-top: 24px; color: var(--ink-2); font-size: 16px; }
+
 @media (max-width: 1080px) {
   .clubs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   body { font-size: 17px; }
   nav a.link { display: none; }
   .hero .wrap, .operator .wrap { grid-template-columns: minmax(0, 1fr); }
   .clubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offers { grid-template-columns: minmax(0, 1fr); }
   .tickets { max-width: 380px; margin-top: 12px; }
   .steps { grid-template-columns: minmax(0, 1fr); border-top: 0; }
   .steps li, .steps li + li { padding: 24px 0; border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 72px 1fr; column-gap: 12px; }
@@ -249,10 +318,11 @@ footer p { max-width: 46em; }
   .final .btn { width: 100%; justify-content: center; }
 }
 @media (max-width: 520px) {
-  nav .nav-bot { display: none; }  /* в шапке остаётся «Войти»: бот — кнопкой на первом экране */
+  nav .nav-bot { display: none; }  /* в шапке остаётся «Абонементы»: бот — кнопкой на первом экране */
 }
 @media (max-width: 420px) {
   .clubs { grid-template-columns: minmax(0, 1fr); }
+  .meals { grid-template-columns: minmax(0, 1fr); }
   .clubs li { grid-template-columns: 56px 1fr; column-gap: 14px; padding: 18px; }
   .clubs .mark { width: 56px; height: 56px; grid-row: span 3; }
   .hero .cta .btn { width: 100%; justify-content: center; }
@@ -265,10 +335,11 @@ footer p { max-width: 46em; }
   <div class="wrap">
     <a class="logo" href="#top"><img src="brand/logo.png" alt="Repass" width="150" height="38"></a>
     <nav>
+      <a class="link" href="#food">Питание</a>
       <a class="link" href="#clubs">Клубы</a>
       <a class="link" href="#how">Как это работает</a>
       <a class="link" href="#faq">Вопросы</a>
-      <a class="btn btn-line btn-sm" href="https://app.repass.uz/">Войти</a>
+      <a class="btn btn-line btn-sm" href="#market">Абонементы</a>
       <a class="btn btn-ink btn-sm nav-bot" href="https://t.me/repass_uz_bot" target="_blank" rel="noopener">Открыть бота</a>
     </nav>
   </div>
@@ -278,15 +349,15 @@ footer p { max-width: 46em; }
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="label">Telegram-бот @repass_uz_bot · сайт app.repass.uz</p>
+        <p class="label">Telegram-бот @repass_uz_bot</p>
         <h1>Абонементы <mark>из рук в руки</mark></h1>
-        <p class="lead">Бот и сайт, где продают и покупают оставшийся срок фитнес-абонементов. На сайт входят через Telegram — объявления те же, что в боте. Покупатель связывается с продавцом напрямую.</p>
+        <p class="lead">Бот, где продают и покупают оставшийся срок фитнес-абонементов. Объявления видно прямо здесь, а купить, продать и написать продавцу — в боте.</p>
         <div class="cta">
           <a class="btn btn-ink" href="https://t.me/repass_uz_bot" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L7.300 13.200 2.500 11.700c-1-.3-1.100-1 .2-1.500L20.600 3.300c.9-.3 1.600.2 1.300 1Z"/></svg>
             Открыть в Telegram
           </a>
-          <a class="btn btn-line" href="https://app.repass.uz/">Все абонементы на сайте</a>
+          <a class="btn btn-line" href="#market">Смотреть абонементы</a>
         </div>
       </div>
 
@@ -307,6 +378,37 @@ footer p { max-width: 46em; }
           <div class="t-cut"><span>Покупателю</span><b>бесплатно</b></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="market" class="rule">
+    <div class="wrap">
+      <div class="s-top">
+        <div class="s-head">
+          <p class="label">Абонементы сейчас</p>
+          <h2>Что продают прямо сейчас</h2>
+          <p class="sub">Нажмите на абонемент — он откроется в боте: там контакты продавца, торг и безопасная сделка.</p>
+        </div>
+        <div class="fchips" id="clubchips" hidden></div>
+      </div>
+      <ul class="offers" id="offers" aria-live="polite">
+        <li class="skel"></li><li class="skel"></li><li class="skel"></li>
+      </ul>
+      <div class="more" id="more" hidden><button class="btn btn-line" type="button">Показать ещё</button></div>
+    </div>
+  </section>
+
+  <section id="food" class="rule">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="label">Питание</p>
+        <h2>Готовая еда на каждый день</h2>
+        <p class="sub">Завтрак, обед, ужин и перекусы с доставкой по Ташкенту — на 3, 7 или 14 дней. Выберите программу — оформите её в боте.</p>
+      </div>
+      <ul class="meals" id="meals">
+        <li class="skel"></li><li class="skel"></li><li class="skel"></li><li class="skel"></li>
+      </ul>
+      <p class="meals-note" id="meals-note"></p>
     </div>
   </section>
 
@@ -463,13 +565,13 @@ footer p { max-width: 46em; }
     <div class="wrap">
       <div class="box">
         <p class="handle">@repass_uz_bot</p>
-        <h2>Купить или продать — начните в боте или на сайте</h2>
+        <h2>Купить или продать — начните в боте</h2>
         <div class="actions">
         <a class="btn btn-ink" href="https://t.me/repass_uz_bot" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L7.300 13.200 2.500 11.700c-1-.3-1.100-1 .2-1.500L20.600 3.300c.9-.3 1.600.2 1.300 1Z"/></svg>
           Открыть в Telegram
         </a>
-        <a class="btn btn-line" href="https://app.repass.uz/">Войти на сайт</a>
+        <a class="btn btn-line" href="#market">Смотреть абонементы</a>
         </div>
       </div>
     </div>
@@ -503,6 +605,135 @@ footer p { max-width: 46em; }
     });
   });
   document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+// Абонементы и Питание: с app.repass.uz, только смотреть; ссылка t.me/…?start=… открывает это в боте.
+(function () {
+  var API = 'https://app.repass.uz/public/', BOT = 'https://t.me/repass_uz_bot', PAGE = 9;
+  var CLUBS = { '1fit': ['1Fit', 'logos/1fit.svg', 'fit'], ozone: ['Ozone Fitness Club', 'logos/ozone.png', ''],
+                embassy: ['Fitness Embassy', 'logos/embassy.png', ''], ufc: ['UFC Gym', 'logos/ufc.png', ''] };
+  var CITIES = { tashkent: 'Ташкент', samarkand: 'Самарканд', bukhara: 'Бухара', andijan: 'Андижан',
+                 namangan: 'Наманган', fergana: 'Фергана', navoi: 'Навои', nukus: 'Нукус', karshi: 'Карши',
+                 termez: 'Термез', jizzakh: 'Джизак', gulistan: 'Гулистан', urgench: 'Ургенч', nurafshon: 'Нурафшан' };
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function plural(n, one, few, many) {
+    var a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+  }
+  function left(l) {
+    var n = l.left.n;
+    return 'Осталось ' + n + ' ' + (l.left.unit === 'm' ? plural(n, 'месяц', 'месяца', 'месяцев') : plural(n, 'день', 'дня', 'дней'));
+  }
+  function until(iso) {
+    var p = iso.split('-');
+    return 'до ' + Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  // ---- абонементы
+  var all = [], club = '', shown = PAGE;
+  var list = document.getElementById('offers'), more = document.getElementById('more'), chips = document.getElementById('clubchips');
+
+  function card(l) {
+    var c = CLUBS[l.club] || CLUBS['1fit'];
+    var a = el('a', 'offer' + (l.vip ? ' vip' : '') + (l.sold ? ' sold' : ''));
+    a.href = BOT + '?start=l' + l.id; a.target = '_blank'; a.rel = 'noopener';
+    var top = el('div', 'o-top'), logo = el('img', c[2]);
+    logo.src = c[1]; logo.alt = ''; logo.width = 28; logo.height = 28; logo.loading = 'lazy';
+    top.append(logo, el('span', null, c[0]), el('span', 'o-id', '№' + l.id));
+    a.append(top, el('h3', null, l.kind === 'promo' ? l.tariff : left(l)),
+             el('p', 'o-sub', (CITIES[l.city] || l.city) + ' · ' + until(l.end_date)));
+    var tags = el('div', 'o-tags');
+    if (l.sold) tags.append(el('span', null, 'Продано'));
+    if (l.vip) tags.append(el('span', 'vip', 'VIP'));
+    else if (l.top) tags.append(el('span', 'hot', 'Топ'));
+    if (l.verified) tags.append(el('span', null, '✓ Проверено'));
+    if (l.installment) tags.append(el('span', 'hot', 'В рассрочку'));
+    if (l.freeze_days) tags.append(el('span', null, 'Заморозка ' + l.freeze_days + ' дн.'));
+    if (tags.childNodes.length) a.append(tags);
+    var cut = el('div', 'o-cut'), price = el('div', 'o-price', money(l.price));
+    price.append(el('small', null, 'сум'));
+    if (l.installment) price.append(el('span', 'o-inst', 'или ' + money(l.installment.monthly) + ' сум в месяц'));
+    cut.append(price, el('span', 'o-go', l.sold ? 'Продано' : 'В боте →'));
+    a.append(cut);
+    var li = el('li'); li.append(a);
+    return li;
+  }
+  function draw() {
+    var items = all.filter(function (l) { return !club || l.club === club; });
+    list.replaceChildren.apply(list, items.slice(0, shown).map(card));
+    more.hidden = items.length <= shown;
+    if (!items.length) empty('Сейчас здесь пусто — новые абонементы появляются каждый день. Включите уведомления в боте, и он напишет, когда появится нужный.');
+  }
+  function empty(text) {
+    var box = el('li', 'market-empty'), go = el('a', 'btn btn-ink btn-sm', 'Открыть бота');
+    go.href = BOT; go.target = '_blank'; go.rel = 'noopener';
+    box.append(el('p', null, text), go);
+    list.replaceChildren(box);
+    more.hidden = true;
+  }
+  function drawChips() {
+    var n = {};
+    all.forEach(function (l) { n[l.club] = (n[l.club] || 0) + 1; });
+    var codes = Object.keys(CLUBS).filter(function (k) { return n[k]; });
+    if (codes.length < 2) return;
+    function chip(code, label, count) {
+      var b = el('button', null, label);
+      b.type = 'button'; b.setAttribute('aria-pressed', String(code === club));
+      b.append(el('span', 'n', String(count)));
+      b.addEventListener('click', function () {
+        club = code; shown = PAGE;
+        [].forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        draw();
+      });
+      return b;
+    }
+    chips.append(chip('', 'Все', all.length));
+    codes.forEach(function (k) { chips.append(chip(k, CLUBS[k][0], n[k])); });
+    chips.hidden = false;
+  }
+  more.querySelector('button').addEventListener('click', function () { shown += PAGE; draw(); });
+  fetch(API + 'catalog').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+    all = d.items || [];
+    drawChips(); draw();
+  }).catch(function () { empty('Не получилось загрузить абонементы. Все объявления — в боте.'); });
+
+  // ---- питание
+  var meals = document.getElementById('meals');
+  function meal(p) {
+    var a = el('a', 'meal');
+    a.href = BOT + '?start=food_' + p.code; a.target = '_blank'; a.rel = 'noopener';
+    var ph = el('div', 'ph'), img = el('img');
+    img.src = 'https://app.repass.uz/food/cards/' + p.code + '.jpg'; img.alt = ''; img.width = 960; img.height = 576; img.loading = 'lazy';
+    var kcal = el('div', 'kcal'); kcal.append(el('b', null, money(p.kcal)), el('span', null, 'ккал в день'));
+    ph.append(img, kcal);
+    var body = el('div', 'm-body'), price = el('div', 'm-price', money(p.per_day) + ' ');
+    price.append(el('small', null, 'сум/день'));
+    var week = p.prices['7'];
+    body.append(el('h3', null, p.name), el('p', 'm-desc', p.desc + '. ' + p.meals + '\u2011разовое питание.'), price,
+                el('p', 'm-tot', '7 дней — ' + money(week.total) + ' сум' + (week.discount ? ' (−' + week.discount + '%)' : '')),
+                el('span', 'o-go', 'Заказать в боте →'));
+    a.append(ph, body);
+    var li = el('li'); li.append(a);
+    return li;
+  }
+  fetch(API + 'nutrition').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+    meals.replaceChildren.apply(meals, d.programs.map(meal));
+    document.getElementById('meals-note').textContent = 'Первый день любой программы можно попробовать со скидкой ' + d.trial_discount + '%. Оплата картой через Payme.';
+  }).catch(function () {
+    var box = el('li', 'market-empty'), go = el('a', 'btn btn-ink btn-sm', 'Открыть в боте');
+    go.href = BOT + '?start=food'; go.target = '_blank'; go.rel = 'noopener';
+    box.append(el('p', null, 'Программы и цены — в боте.'), go);
+    meals.replaceChildren(box);
+  });
 })();
 </script>
 </body>
