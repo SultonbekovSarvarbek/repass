@@ -289,6 +289,9 @@ footer p { max-width: 46em; }
 .meal .m-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 18px 20px 20px; }
 .meal h3 { font-weight: 700; font-size: 22px; }
 .meal .m-desc { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.meal .m-kind { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 4px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.meal .m-kind i { display: inline-flex; gap: 3px; }
+.meal .m-kind i span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 .meal .m-price { margin-top: auto; padding-top: 14px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
 .meal .m-price small { font: 500 14px var(--body); letter-spacing: 0; color: var(--ink-2); }
 .meal .m-tot { color: var(--ink-2); font-size: 14px; }
@@ -708,6 +711,13 @@ footer p { max-width: 46em; }
 
   // ---- питание
   var meals = document.getElementById('meals');
+  function kind(n) {
+    var k = el('span', 'm-kind'), dots = el('i');
+    dots.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < n; i++) dots.append(el('span'));
+    k.append(dots, document.createTextNode(n + '\u2011разовое питание'));
+    return k;
+  }
   function meal(p) {
     var a = el('a', 'meal');
     a.href = BOT + '?start=food_' + p.code; a.target = '_blank'; a.rel = 'noopener';
@@ -718,7 +728,7 @@ footer p { max-width: 46em; }
     var body = el('div', 'm-body'), price = el('div', 'm-price', money(p.per_day) + ' ');
     price.append(el('small', null, 'сум/день'));
     var week = p.prices['7'];
-    body.append(el('h3', null, p.name), el('p', 'm-desc', p.desc + '. ' + p.meals + '\u2011разовое питание.'), price,
+    body.append(el('h3', null, p.name), kind(p.meals), el('p', 'm-desc', p.desc + '.'), price,
                 el('p', 'm-tot', '7 дней — ' + money(week.total) + ' сум' + (week.discount ? ' (−' + week.discount + '%)' : '')),
                 el('span', 'o-go', 'Заказать в боте →'));
     a.append(ph, body);
