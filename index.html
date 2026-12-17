@@ -794,7 +794,7 @@ footer p { max-width: 46em; }
   }
   fetch(API + 'nutrition').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
     meals.replaceChildren.apply(meals, d.programs.map(meal));
-    document.getElementById('meals-note').textContent = 'Первый день любой программы можно попробовать со скидкой ' + d.trial_discount + '%. Оплата картой через Payme.';
+    document.getElementById('meals-note').textContent = (d.trial ? d.trial.days + ' дня любой программы можно попробовать за ' + money(d.trial.price) + ' сум, дальше — продление на ' + d.renew.days + ' дней, его можно отключить в любой момент. ' : '') + 'Оплата картой через Payme.';
   }).catch(function () {
     var box = el('li', 'market-empty'), go = el('a', 'btn btn-ink btn-sm', 'Открыть в боте');
     go.href = BOT + '?start=food'; go.target = '_blank'; go.rel = 'noopener';
