@@ -274,7 +274,7 @@ footer p { max-width: 46em; }
 @keyframes skel { to { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .offer, .meal { transition: none; } }
 
-.meals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.meals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .meal {
   display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden;
   background: var(--paper-2); color: inherit; text-decoration: none;
@@ -295,6 +295,7 @@ footer p { max-width: 46em; }
 .meal .m-price { margin-top: auto; padding-top: 14px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
 .meal .m-price small { font: 500 14px var(--body); letter-spacing: 0; color: var(--ink-2); }
 .meal .m-tot { color: var(--ink-2); font-size: 14px; }
+.meal .m-bju { font: 600 12px/1.3 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
 .meal .o-go { margin-top: 10px; }
 .meals-note { margin-top: 24px; color: var(--ink-2); font-size: 16px; }
 
@@ -779,13 +780,16 @@ footer p { max-width: 46em; }
     var a = el('a', 'meal');
     a.href = BOT + '?start=food_' + p.code; a.target = '_blank'; a.rel = 'noopener';
     var ph = el('div', 'ph'), img = el('img');
-    img.src = 'https://app.repass.uz/food/cards/' + p.code + '.jpg'; img.alt = ''; img.width = 960; img.height = 576; img.loading = 'lazy';
+    img.src = 'https://app.repass.uz/food/cards/' + (p.photo || p.code) + '.jpg'; img.alt = ''; img.width = 960; img.height = 576; img.loading = 'lazy';
     var kcal = el('div', 'kcal'); kcal.append(el('b', null, money(p.kcal)), el('span', null, 'ккал в день'));
     ph.append(img, kcal);
     var body = el('div', 'm-body'), price = el('div', 'm-price', money(p.per_day) + ' ');
     price.append(el('small', null, 'сум/день'));
     var week = p.prices['7'];
-    body.append(el('h3', null, p.name), kind(p.meals), el('p', 'm-desc', p.desc + '.'), price,
+    var bju = p.protein ? el('p', 'm-bju', 'Б ' + p.protein + ' · Ж ' + p.fat + ' · У ' + p.carbs + ' г') : null;
+    body.append(el('h3', null, p.name), kind(p.meals), el('p', 'm-desc', p.desc + '.'));
+    if (bju) body.append(bju);
+    body.append(price,
                 el('p', 'm-tot', '7 дней — ' + money(week.total) + ' сум' + (week.discount ? ' (−' + week.discount + '%)' : '')),
                 el('span', 'o-go', 'Заказать в боте →'));
     a.append(ph, body);
