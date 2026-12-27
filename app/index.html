@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repass — скачать приложение или открыть бота</title>
+<meta name="description" content="Абонементы фитнес-клубов из рук в руки: приложение для iPhone в App Store, на Android и компьютере — бот в Telegram.">
+<meta property="og:title" content="Repass — абонементы фитнес-клубов из рук в руки">
+<meta property="og:description" content="Приложение для iPhone, а на Android — бот в Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://repass.uz/app">
+<meta property="og:image" content="https://repass.uz/brand/og.png">
+<meta name="theme-color" content="#F2EEE3">
+<link rel="canonical" href="https://repass.uz/app">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<!--
+  Одна ссылка для рекламы, блогеров и QR-кодов: iPhone (iOS 17+) → App Store, Android и старые iPhone → бот,
+  компьютер → обе кнопки. Метка ?from=имя видна в журнале сервера: по ней считают переходы.
+  Выйдет приложение для Android — поменять только эту страницу.
+-->
+<script>
+(function () {
+  var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;  // iPad притворяется Mac
+  var ios = /iPhone|iPad|iPod/.test(ua) || touchMac, v = /OS (\d+)_/.exec(ua);
+  var old = ios && !touchMac && v && Number(v[1]) < 17;  // приложению нужна iOS 17
+  var root = document.documentElement;
+  root.dataset.to = ios && !old ? 'store' : ios || /Android/.test(ua) ? 'bot' : 'both';
+  if (/^uz/i.test(navigator.language || '')) root.lang = 'uz';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px;
+  background: #F2EEE3; color: #000D1F; font: 18px/1.5 "Onest", "Helvetica Neue", Arial, sans-serif; text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+main { display: grid; justify-items: center; width: 100%; max-width: 560px; }
+.logo img { display: block; height: 42px; width: auto; }
+h1 { margin: 40px 0 16px; font: 800 clamp(27px, 7.4vw, 46px)/1.1 "Unbounded", "Arial Black", sans-serif; letter-spacing: -.02em; }
+h1 mark { background: #4EE40C; color: inherit; padding: 0 .12em; border-radius: .12em; white-space: nowrap; }
+p { margin: 0; color: #55544A; max-width: 27em; }
+.go { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 32px 0 20px; }
+.go a { transition: transform .18s ease; }
+.go a:hover { transform: translateY(-2px); }
+.store { border-radius: 9px; }
+.store img { display: block; height: 56px; width: auto; }
+.bot {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 999px;
+  background: #000D1F; color: #F2EEE3; font-weight: 600; font-size: 17px; text-decoration: none;
+}
+.bot svg { width: 20px; height: 20px; }
+[data-to="bot"] .bot { order: -1; }  /* первой — кнопка для этого телефона */
+.note { font-size: 15px; }
+.all { margin-top: 36px; font-size: 15px; color: #55544A; }
+:focus-visible { outline: 3px solid #000D1F; outline-offset: 3px; }
+:lang(uz) .ru, html:not([lang="uz"]) .uz { display: none; }
+@media (max-width: 520px) { .go { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .go a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/"><img src="/brand/logo.png" alt="Repass" width="166" height="42"></a>
+  <h1><span class="ru">Абонементы <mark>из рук в руки</mark></span><span class="uz">Абонементлар <mark>олди-сотдиси</mark></span></h1>
+  <p><span class="ru">Покупайте и продавайте оставшийся срок абонементов 1Fit, Ozone, Fitness Embassy, UFC Gym и других клубов.</span><span class="uz">1Fit, Ozone, Fitness Embassy, UFC Gym ва бошқа клублар абонементларининг қолган муддатини сотинг ва сотиб олинг.</span></p>
+  <div class="go">
+    <a class="store" id="store" href="https://apps.apple.com/uz/app/repass-zal-abonementlari/id6851972256"><img src="/brand/appstore-ru.svg" alt="Загрузите Repass в App Store" width="168" height="56"></a>
+    <a class="bot" id="bot" href="https://t.me/repass_uz_bot">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L7.300 13.200 2.500 11.700c-1-.3-1.100-1 .2-1.500L20.600 3.300c.9-.3 1.600.2 1.300 1Z"/></svg>
+      <span class="ru">Открыть в Telegram</span><span class="uz">Telegram’да очиш</span>
+    </a>
+  </div>
+  <p class="note"><span class="ru">Приложение — для iPhone с iOS 17 и новее. На Android всё работает в Telegram, скачивать ничего не нужно.</span><span class="uz">Илова — iOS 17 ва ундан янги iPhone учун. Android’да ҳаммаси Telegram’да ишлайди, ҳеч нарса юклаб олиш шарт эмас.</span></p>
+  <a class="all" href="/"><span class="ru">Подробнее на repass.uz</span><span class="uz">Батафсил: repass.uz</span></a>
+</main>
+<script>
+// Переход сам — один раз: кто вернулся назад (нет приложения в его стране, передумал), видит обе кнопки.
+(function () {
+  var to = document.documentElement.dataset.to;
+  if (to === 'both') return;
+  try {
+    if (sessionStorage.getItem('went')) return;
+    sessionStorage.setItem('went', '1');
+  } catch (e) { return; }  // без памяти не отличить возврат: остаются кнопки
+  location.href = document.getElementById(to).href;
+})();
+</script>
+</body>
+</html>
