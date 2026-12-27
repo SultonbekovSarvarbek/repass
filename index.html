@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://repass.uz/">
 <meta property="og:image" content="https://repass.uz/brand/og.png">
+<meta name="apple-itunes-app" content="app-id=6851972256">
 <meta name="theme-color" content="#F2EEE3">
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -81,6 +82,10 @@ a { color: inherit; }
 /* Вторая кнопка — к списку абонементов на этой странице: контур чернилами */
 .btn-line { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+/* Официальный бейдж App Store: не перерисовывать и не перекрашивать */
+.store { display: inline-flex; border-radius: 9px; transition: transform .18s ease; }
+.store img { display: block; height: 56px; width: auto; }
+.store:hover { transform: translateY(-2px); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .dark :focus-visible { outline-color: var(--accent); }
 
@@ -320,6 +325,7 @@ footer p { max-width: 46em; }
   .faq details p { padding-right: 0; }
   .final .actions { width: 100%; }
   .final .btn { width: 100%; justify-content: center; }
+  .final .store { margin: 0 auto; }
 }
 @media (max-width: 520px) {
   nav .nav-bot { display: none; }  /* в шапке остаётся «Абонементы»: бот — кнопкой на первом экране */
@@ -330,6 +336,7 @@ footer p { max-width: 46em; }
   .clubs li { grid-template-columns: 56px 1fr; column-gap: 14px; padding: 18px; }
   .clubs .mark { width: 56px; height: 56px; grid-row: span 3; }
   .hero .cta .btn { width: 100%; justify-content: center; }
+  .hero .cta .store { margin: 0 auto; }
 }
 
 /* Новый год: класс ny ставит скрипт внизу до конца 1 января 2027 (Ташкент), потом сам ничего не добавляет */
@@ -410,7 +417,7 @@ footer p { max-width: 46em; }
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="label">Telegram-бот @repass_uz_bot</p>
+        <p class="label">Telegram-бот и приложение для iPhone</p>
         <h1>Абонементы <mark>из рук в руки</mark></h1>
         <p class="lead">Бот, где продают и покупают оставшийся срок фитнес-абонементов. Объявления видно прямо здесь, а купить, продать и написать продавцу — в боте.</p>
         <div class="cta">
@@ -419,6 +426,7 @@ footer p { max-width: 46em; }
             Открыть в Telegram
           </a>
           <a class="btn btn-line" href="#market">Смотреть абонементы</a>
+          <a class="store" href="https://apps.apple.com/app/repass-zal-abonementlari/id6851972256" target="_blank" rel="noopener"><img src="brand/appstore-ru.svg" alt="Загрузите Repass в App Store" width="168" height="56"></a>
         </div>
       </div>
 
@@ -580,8 +588,8 @@ footer p { max-width: 46em; }
         </li>
         <li>
           <span class="k">03</span>
-          <h3>Всё в Telegram</h3>
-          <p>Каталог, объявления и связь с продавцом — в боте и мини-приложении, без регистраций. Мы не просим пароли и коды из Telegram.</p>
+          <h3>В Telegram и на iPhone</h3>
+          <p>Каталог, объявления и связь с продавцом — в боте и мини-приложении, без регистраций. Для iPhone есть приложение в App Store. Мы не просим пароли и коды из Telegram.</p>
         </li>
       </ul>
     </div>
@@ -615,6 +623,10 @@ footer p { max-width: 46em; }
           <p>Не переводите предоплату: оплату и переоформление проводите в один день — при встрече или в клубе. Мы не просим пароли и коды из Telegram; если их просят от имени Repass — это не мы. О подозрительном объявлении напишите в поддержку через бота.</p>
         </details>
         <details>
+          <summary>Есть ли приложение для телефона?</summary>
+          <p>Для iPhone — да: <a href="https://apps.apple.com/app/repass-zal-abonementlari/id6851972256" target="_blank" rel="noopener">Repass в App Store</a>, нужна iOS 17 или новее. В нём каталог, торг и безопасная сделка, а разместить объявление и заказать питание можно в боте. На Android всё работает в боте.</p>
+        </details>
+        <details>
           <summary>Остались вопросы?</summary>
           <p>Напишите в поддержку через бота — оператор ответит.</p>
         </details>
@@ -633,6 +645,7 @@ footer p { max-width: 46em; }
           Открыть в Telegram
         </a>
         <a class="btn btn-line" href="#market">Смотреть абонементы</a>
+        <a class="store" href="https://apps.apple.com/app/repass-zal-abonementlari/id6851972256" target="_blank" rel="noopener"><img src="brand/appstore-ru.svg" alt="Загрузите Repass в App Store" width="168" height="56"></a>
         </div>
       </div>
     </div>
@@ -641,8 +654,8 @@ footer p { max-width: 46em; }
 
 <footer>
   <div class="wrap">
-    <p>© <span id="y">2026</span> Repass · <a href="https://www.instagram.com/repass.uz/" target="_blank" rel="noopener">Instagram</a></p>
-    <p>Repass — независимая площадка объявлений, не партнёр клубов. 1Fit, Ozone Fitness Club, Fitness Embassy, UFC Gym и 35’ Health Clubs — товарные знаки их правообладателей.</p>
+    <p>© <span id="y">2026</span> Repass · <a href="https://www.instagram.com/repass.uz/" target="_blank" rel="noopener">Instagram</a> · <a href="https://apps.apple.com/app/repass-zal-abonementlari/id6851972256" target="_blank" rel="noopener">App Store</a></p>
+    <p>Repass — независимая площадка объявлений, не партнёр клубов. 1Fit, Ozone Fitness Club, Fitness Embassy, UFC Gym и 35’ Health Clubs — товарные знаки их правообладателей. Apple, логотип Apple, iPhone и App Store — товарные знаки Apple Inc.</p>
   </div>
 </footer>
 
